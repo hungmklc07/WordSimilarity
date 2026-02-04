@@ -1,0 +1,167 @@
+============================================================
+NLP PROGRAMMING ASSIGNMENT 1
+Word Similarity and Semantic Relation Classification
+============================================================
+Loading Word2Vec embeddings from D:\UET 2025-2026 1st term\NLP\asm1\word2vec\W2V_150.txt...
+Loaded 77021 word vectors with dimension 150
+
+============================================================
+TASK 1: EVALUATING MULTIPLE METRICS ON VISIM-400
+============================================================
+
+Total pairs: 400
+Evaluated pairs: 344
+OOV pairs: 56
+
+-------------------------------------------------------------------------------------
+Metric               | Pearson r    p-value    | Spearman ρ   p-value   
+-------------------------------------------------------------------------------------
+Cosine Similarity    |     0.4468    2.8e-18   |     0.4078    3.3e-15
+Dot Product          |     0.3922    4.3e-14   |     0.3807    2.6e-13
+Euclidean Dist       |    -0.3578    7.9e-12   |    -0.3374    1.3e-10
+Dice Coeff           |     0.4403    9.5e-18   |     0.4035    6.7e-15
+Jaccard Coeff        |     0.4343    2.9e-17   |     0.4035    6.7e-15
+
+============================================================
+TASK 2: K-NEAREST WORDS DEMONSTRATION
+============================================================
+
+--- Top 10 nearest words to 'sinh_viên' ---
+   1. sv                   (similarity: 0.7982)
+   2. du_học_sinh          (similarity: 0.6784)
+   3. hs-sv                (similarity: 0.6703)
+   4. học_viên             (similarity: 0.6617)
+   5. lưu_học_sinh         (similarity: 0.6282)
+   6. giảng_viên           (similarity: 0.6037)
+   7. học_sinh             (similarity: 0.5899)
+   8. nghiên_cứu_sinh      (similarity: 0.5816)
+   9. giáo_viên            (similarity: 0.5688)
+  10. nam_sinh             (similarity: 0.5621)
+
+--- Top 10 nearest words to 'học' ---
+   1. dạy                  (similarity: 0.6132)
+   2. tự_học               (similarity: 0.5808)
+   3. học_toán             (similarity: 0.5756)
+   4. du_học               (similarity: 0.5718)
+   5. tu_nghiệp            (similarity: 0.5459)
+   6. ôn_luyện             (similarity: 0.5411)
+   7. việc_học             (similarity: 0.5266)
+   8. có_học               (similarity: 0.5237)
+   9. vốn_học              (similarity: 0.5234)
+  10. học_khóa             (similarity: 0.5226)
+
+--- Top 10 nearest words to 'yêu' ---
+   1. không_yêu            (similarity: 0.6064)
+   2. được_yêu             (similarity: 0.5941)
+   3. yêu_tha_thiết        (similarity: 0.5437)
+   4. ghét                 (similarity: 0.5292)
+   5. nồng_thắm            (similarity: 0.5291)
+   6. si_mê                (similarity: 0.5269)
+   7. say_đắm              (similarity: 0.5070)
+   8. hôn_nhau             (similarity: 0.5035)
+   9. mặn_nồng             (similarity: 0.5017)
+  10. đắm_đuối             (similarity: 0.5007)
+
+--- Top 10 nearest words to 'Hà_Nội' ---
+[OOV] Word 'Hà_Nội' not found in vocabulary.
+  [Could not find neighbors - word not in vocabulary]
+
+--- Top 10 nearest words to 'unknown_word_xyz' ---
+[OOV] Word 'unknown_word_xyz' not found in vocabulary.
+  [Could not find neighbors - word not in vocabulary]
+
+============================================================
+TASK 3: SYNONYM-ANTONYM CLASSIFICATION
+============================================================
+
+--- Loading Training Data ---
+Total training pairs: 13558
+  Synonyms: 11558
+  Antonyms: 2000
+
+--- Loading Test Data (ViCon-400) ---
+Total test pairs: 1400
+  Synonyms: 700
+  Antonyms: 700
+
+--- Extracting Features (Combined: concat + diff + hadamard + cosine) ---
+Training samples after OOV filtering: 8004
+Test samples after OOV filtering: 1173
+Feature dimension: 601
+
+============================================================
+Training Logistic Regression...
+
+--- Logistic Regression Results ---
+
+Overall Metrics (Weighted):
+  Precision: 0.8309
+  Recall:    0.7997
+  F1-Score:  0.7981
+
+Per-Class Metrics:
+  Class       Precision     Recall   F1-Score    Support
+  --------------------------------------------------
+  Antonym        0.9298     0.6839     0.7881        639
+  Synonym        0.7127     0.9382     0.8100        534
+
+============================================================
+Training MLP (2 hidden layers)...
+
+--- MLP (2 hidden layers) Results ---
+
+Overall Metrics (Weighted):
+  Precision: 0.9866
+  Recall:    0.9864
+  F1-Score:  0.9864
+
+Per-Class Metrics:
+  Class       Precision     Recall   F1-Score    Support
+  --------------------------------------------------
+  Antonym        0.9968     0.9781     0.9874        639
+  Synonym        0.9744     0.9963     0.9852        534
+
+============================================================
+SUMMARY OF RESULTS
+============================================================
+
+--- Task 1: Word Similarity (ViSim-400) ---
+Cosine Similarity   : Pearson r = 0.4468, Spearman ρ = 0.4078
+Dot Product         : Pearson r = 0.3922, Spearman ρ = 0.3807
+Euclidean Dist      : Pearson r = -0.3578, Spearman ρ = -0.3374
+Dice Coeff          : Pearson r = 0.4403, Spearman ρ = 0.4035
+Jaccard Coeff       : Pearson r = 0.4343, Spearman ρ = 0.4035
+
+--- Task 3: Classification Results (Best = MLP) ---
+
+Logistic Regression:
+  Weighted F1: 0.7981
+
+MLP (2 hidden layers):
+  Weighted F1: 0.9864
+
+============================================================
+TECHNICAL NOTES
+============================================================
+
+1. Cosine Similarity Findings:
+   - Moderate positive correlation with human judgments
+   - Word2Vec captures semantic similarity reasonably well
+   - Some OOV words affected evaluation coverage
+
+2. Feature Engineering for Classification:
+   - Combined features (601 dims) include:
+     * Concatenation (300 dims): Preserves individual word semantics
+     * Difference (150 dims): Captures semantic relationship direction
+     * Hadamard product (150 dims): Element-wise interaction
+     * Cosine similarity (1 dim): Scalar similarity measure
+   
+3. MLP typically outperforms Logistic Regression due to:
+   - Non-linear decision boundaries
+   - Better handling of high-dimensional features
+   
+4. Observed Limitations:
+   - OOV words reduce evaluation coverage
+   - Antonyms often share similar contexts, making distinction harder
+   - Dataset imbalance (more synonyms in training data)
+
