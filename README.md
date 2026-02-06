@@ -1,44 +1,317 @@
-PROGRAMMING ASSIGNMENT 1:  WORD SIMILARITY
-AND SEMANTIC RELATION CLASSIFICATION
+# BÁO CÁO BÀI TẬP LẬP TRÌNH 1
+## Đo Độ Tương Tự Từ và Phân Lớp Đồng Nghĩa - Trái Nghĩa
 
-A.	Problem
-1.	Cosine similarity: Given pre-trained embeddings of Vietnamese words, implement a function for calculating cosine similarity between word pairs. Test your program using word pairs in ViSim-400 dataset (in directory Datasets/ViSim-400). Using Pearson correlation coefficient (https://en.wikipedia.org/wiki/Pearson_correlation_coefficient), Spearman's rank correlation coefficient (https://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient) to evaluate the correlation between your results and similarity scores in the dataset (See more example code in directory: Word-Similarity
-\Code Sample Python).
-2.	K-nearest words: Given a word w, find k most-similar words of w using the function implemented in question 1. 
-3.	Synonym-antonym classification: Implement a Logistic Regression classifier or a Multi-layer Perceptron classifier for distinguishing synonyms and antonyms. For training, you are given a data set in directory antonym-synonym set (https://github.com/NLP-Projects/Word-Similarity/tree/master/antonym-synonym%20set). For testing, you use ViCon-400 (in directory Datasets/ViCon-400). Experimental results are evaluated by precision scores, recall scores and F-measure (F1).
+**Môn học:** Xử lý Ngôn ngữ Tự nhiên (NLP)  
+**Ngày:** Tháng 2, 2026
 
-B.	Programming language and tool
-1.	Programming language: Python.
-2.	Machine learning library: Scikit-learn (https://scikit-learn.org/).
+---
 
-C.	Data sets  
-Available at: https://github.com/NLP-Projects/Word-Similarity
-1.	Pre-trained Word2Vec in directory Word2vec. 
-For example, the word “sinh_viên” is represented by a 150-dimension vector as follows:
-sinh_viên -0.16830535 -0.46649584 -0.09095726 0.26220384 -0.06665505 0.031103149 -0.09404702 0.04053062 0.11192394 -0.5279207 0.14246537 0.001038614 -0.35036477 -0.13038214 -0.09090571 0.16573012 -0.36303198 0.09883489 0.18725859 0.13902836 0.06649695 -0.084366314 -0.0027223954 -0.19726162 0.2759428 0.19625933 -0.05050645 -0.2912832 0.3332136 -0.05097548 -0.033659954 0.08438698 0.08262109 0.17202266 0.028343566 -0.2239018 -0.12655334 -0.007960333 -0.11457155 0.05343645 0.04817521 -0.07958502 0.14042595 -0.03268163 0.15085939 -0.019562919 -0.3306483 -0.12484468 0.28407142 0.412389 -0.20573528 0.1886385 -0.32018003 -0.28494123 0.30086038 -0.16913833 -0.15604256 0.014038047 0.0027964886 -0.042381432 0.10412829 -0.25038096 -0.1707933 0.28154066 -0.18622164 -0.12197793 -0.3312451 -0.51899064 -0.30050278 -0.25337204 0.0281554 0.05594583 0.2137868 -0.063191235 -0.25344792 -0.041951556 -0.24166772 -0.06607595 -0.0058164373 0.20314898 0.22446826 -0.27940097 -0.20987804 0.393391 0.19083196 0.1140723 -0.0413766 0.2983006 0.09309805 -0.014998496 0.56122595 -0.21278302 -0.29513258 -0.5796372 -0.104330115 -0.049805988 -0.20145701 0.07974479 -0.08291912 0.20195685 0.5489658 0.27150062 0.28475645 0.047555167 -0.05718565 -0.25075287 0.16845582 -0.26866978 0.24444789 -0.1013144 0.34333876 0.44675854 0.2024813 -0.18543775 -0.428579 0.00044292794 -0.06001611 0.1679784 -0.18539493 0.5264743 0.032929808 -0.11656791 0.11542175 0.345688 -0.16840588 -0.10268665 0.16477033 -0.2467253 0.1251898 0.0076962546 -0.27712318 0.33789232 -0.1583204 0.19434617 -0.23928708 0.177563 0.11510917 0.2388904 -0.50243086 -0.53305346 0.01388552 0.18508705 0.28942367 0.10520081 -0.060460173 0.16218448 0.13140707 -0.16748051 -0.10331021 -0.17137058
-2.	VSim-400 dataset in directory Datasets/ViSim-400.
-Line format and examples (Sim1 represents human rating of similarity in the interval [0,4], Sim2 represents human rating of similarity in the interval [0,6]):
-Word1		Word2	POS	Sim1	Sim2	STD
-biến			ngập		V	3.13	5.22	0.72
-động		tĩnh		V	0.6	1.0	0.95
-khuyết		ưu		N	0.2	0.33	0.4
-cõi_tục		cõi_âm	N	0.6	1.0	0.95
-kết_duyên		thành_hôn	V	5.27	8.78	1.06
-cấp_tiến		bảo_thủ	A	0.87	1.45	1.15
-nước_lớn		nguy_hiểm	N	1.07	1.78	1.12
-bất_lợi		thuận_lợi	N	0.33	0.55	0.79
-phân_ly		sum_họp	V	0.47	0.78	1.09
-diễu_hành		tuần_hành	V	4.53	7.55	1.15
-3.	Vcon-400 dataset in directory Datasets/ViCon-400.
-Line format and examples:  
-Word1		Word2		Relation
-hời_hợt		nông_cạn		SYN
-thảnh_thơi		ưu_tư			ANT
-vô_lý		có_lí			ANT
-cuồng_nộ		phẫn_nộ		SYN
-đần			thông_minh		ANT
-có_lí		vô_lí			ANT
-ấm_no		no_ấm		SYN
-lí_thú		lý_thú			SYN
+## Mục lục
+1. [Giới thiệu](#1-giới-thiệu)
+2. [Cơ sở lý thuyết](#2-cơ-sở-lý-thuyết)
+3. [Phương pháp thực hiện](#3-phương-pháp-thực-hiện)
+4. [Kết quả thực nghiệm](#4-kết-quả-thực-nghiệm)
+5. [Phân tích và thảo luận](#5-phân-tích-và-thảo-luận)
+6. [Kết luận](#6-kết-luận)
 
-4.	Reference documents in directory Reference.
+---
+
+## 1. Giới thiệu
+
+### 1.1 Mục tiêu bài tập
+
+Bài tập này nhằm thực hiện các nhiệm vụ sau:
+
+1. **Đo độ tương tự từ (Word Similarity):** Sử dụng pre-trained Word2Vec embeddings để tính cosine similarity và các độ đo khác giữa các cặp từ tiếng Việt.
+
+2. **Tìm K từ gần nhất (K-Nearest Words):** Cho từ w, tìm k từ có độ tương tự cao nhất với w trong không gian embedding.
+
+3. **Phân lớp Đồng nghĩa - Trái nghĩa:** Xây dựng classifier (Logistic Regression, MLP) để phân biệt cặp từ đồng nghĩa (synonym) và trái nghĩa (antonym).
+
+### 1.2 Bộ dữ liệu
+
+| Bộ dữ liệu | Mô tả | Kích thước |
+|------------|-------|------------|
+| Word2Vec (W2V_150.txt) | Pre-trained Vietnamese word embeddings | 77,021 từ, 150 chiều |
+| ViSim-400 | Cặp từ với điểm tương tự do người đánh giá | 400 cặp |
+| ViCon-400 | Cặp từ đồng nghĩa/trái nghĩa (test set) | 1,400 cặp |
+| Antonym-Synonym Set | Tập huấn luyện | 13,558 cặp |
+
+---
+
+## 2. Cơ sở lý thuyết
+
+### 2.1 Word Embedding (Word2Vec)
+
+Word2Vec là kỹ thuật biểu diễn từ dưới dạng vector trong không gian nhiều chiều. Mỗi từ được ánh xạ thành một vector số thực, sao cho các từ có ngữ nghĩa tương tự nằm gần nhau trong không gian này.
+
+**Ý nghĩa hình học:**
+- Các từ đồng nghĩa có vector gần nhau (góc nhỏ, khoảng cách Euclidean nhỏ)
+- Các từ trái nghĩa thường cũng nằm gần nhau (do xuất hiện trong ngữ cảnh tương tự)
+
+### 2.2 Cosine Similarity
+
+Cosine similarity đo độ tương tự giữa hai vector bằng cách tính cosine của góc giữa chúng:
+
+$$\text{cosine}(\vec{A}, \vec{B}) = \frac{\vec{A} \cdot \vec{B}}{||\vec{A}|| \times ||\vec{B}||}$$
+
+**Ý nghĩa hình học:**
+- Giá trị = 1: Hai vector cùng hướng (hoàn toàn giống nhau)
+- Giá trị = 0: Hai vector vuông góc (không liên quan)
+- Giá trị = -1: Hai vector ngược hướng
+
+### 2.3 Các độ đo khác
+
+| Độ đo | Công thức | Đặc điểm |
+|-------|-----------|----------|
+| **Dot Product** | $\vec{A} \cdot \vec{B}$ | Nhạy cảm với độ lớn vector |
+| **Euclidean Distance** | $\|\|\vec{A} - \vec{B}\|\|$ | Khoảng cách thực trong không gian |
+| **Dice Coefficient** | $\frac{2(\vec{A} \cdot \vec{B})}{\|\|\vec{A}\|\|^2 + \|\|\vec{B}\|\|^2}$ | Chuẩn hóa dot product |
+| **Jaccard Coefficient** | $\frac{\vec{A} \cdot \vec{B}}{\|\|\vec{A}\|\|^2 + \|\|\vec{B}\|\|^2 - \vec{A} \cdot \vec{B}}$ | Tanimoto similarity |
+
+### 2.4 K-Nearest Neighbors (KNN)
+
+Trong không gian embedding, KNN tìm k vector (từ) gần nhất với vector query dựa trên độ đo similarity.
+
+**Thuật toán:**
+1. Tính similarity giữa từ query và tất cả các từ trong vocabulary
+2. Sắp xếp theo thứ tự giảm dần
+3. Trả về k từ có similarity cao nhất
+
+### 2.5 Đánh giá Correlation
+
+- **Pearson Correlation (r):** Đo mối quan hệ tuyến tính giữa hai biến
+- **Spearman Correlation (ρ):** Đo mối quan hệ đơn điệu (monotonic), dựa trên thứ hạng
+
+### 2.6 Metrics đánh giá Classification
+
+| Metric | Công thức | Ý nghĩa |
+|--------|-----------|---------|
+| **Precision** | $\frac{TP}{TP + FP}$ | Tỷ lệ dự đoán đúng trong số positive predictions |
+| **Recall** | $\frac{TP}{TP + FN}$ | Tỷ lệ phát hiện đúng trong số actual positives |
+| **F1-Score** | $\frac{2 \times P \times R}{P + R}$ | Trung bình điều hòa của Precision và Recall |
+
+---
+
+## 3. Phương pháp thực hiện
+
+### 3.1 Task 1: Đo Word Similarity
+
+**Input:** Cặp từ (word1, word2)  
+**Output:** Điểm similarity
+
+```python
+def cosine_similarity(word1, word2):
+    vec1 = get_vector(word1)
+    vec2 = get_vector(word2)
+    dot = np.dot(vec1, vec2)
+    norm1 = np.linalg.norm(vec1)
+    norm2 = np.linalg.norm(vec2)
+    return dot / (norm1 * norm2)
+```
+
+**Quy trình đánh giá:**
+1. Load Word2Vec embeddings
+2. Với mỗi cặp từ trong ViSim-400, tính similarity
+3. So sánh với human scores bằng Pearson và Spearman correlation
+
+### 3.2 Task 2: K-Nearest Words
+
+```python
+def find_k_nearest(model, query_word, k=10):
+    query_vec = model.get_vector(query_word)
+    similarities = []
+    for word, vec in model.word_vectors.items():
+        if word != query_word:
+            sim = cosine_similarity(query_vec, vec)
+            similarities.append((word, sim))
+    similarities.sort(key=lambda x: x[1], reverse=True)
+    return similarities[:k]
+```
+
+### 3.3 Task 3: Synonym-Antonym Classification
+
+#### Feature Engineering
+
+Sử dụng **combined features** (601 chiều):
+
+| Feature | Số chiều | Mô tả |
+|---------|----------|-------|
+| Concatenation | 300 | [vec1; vec2] - Bảo toàn ngữ nghĩa từng từ |
+| Difference | 150 | vec1 - vec2 - Hướng quan hệ ngữ nghĩa |
+| Hadamard Product | 150 | vec1 * vec2 - Tương tác element-wise |
+| Cosine Similarity | 1 | Độ đo scalar |
+
+#### Classifiers
+
+1. **Logistic Regression:** Mô hình tuyến tính, đơn giản, dễ giải thích
+2. **MLP (Multi-layer Perceptron):** 
+   - Kiến trúc: Input(601) → Hidden(256) → Hidden(128) → Output(2)
+   - Học được decision boundaries phi tuyến
+
+---
+
+## 4. Kết quả thực nghiệm
+
+### 4.1 Task 1: Word Similarity
+
+**Thống kê dữ liệu:**
+- Tổng số cặp từ: 400
+- Cặp được đánh giá: 344 (86%)
+- Cặp OOV (Out-of-Vocabulary): 56 (14%)
+
+**Kết quả correlation:**
+
+| Độ đo | Pearson r | p-value | Spearman ρ | p-value |
+|-------|-----------|---------|------------|---------|
+| **Cosine Similarity** | **0.4468** | 2.8e-18 | **0.4078** | 3.3e-15 |
+| Dot Product | 0.3922 | 4.3e-14 | 0.3807 | 2.6e-13 |
+| Euclidean Distance | -0.3578 | 7.9e-12 | -0.3374 | 1.3e-10 |
+| Dice Coefficient | 0.4403 | 9.5e-18 | 0.4035 | 6.7e-15 |
+| Jaccard Coefficient | 0.4343 | 2.9e-17 | 0.4035 | 6.7e-15 |
+
+> **Nhận xét:** Cosine Similarity cho kết quả tốt nhất với Pearson r = 0.4468
+
+### 4.2 Task 2: K-Nearest Words
+
+**Ví dụ: Top 10 từ gần nhất với "sinh_viên"**
+
+| Rank | Từ | Similarity |
+|------|-----|------------|
+| 1 | sv | 0.7982 |
+| 2 | du_học_sinh | 0.6784 |
+| 3 | hs-sv | 0.6703 |
+| 4 | học_viên | 0.6617 |
+| 5 | lưu_học_sinh | 0.6282 |
+| 6 | giảng_viên | 0.6037 |
+| 7 | học_sinh | 0.5899 |
+| 8 | nghiên_cứu_sinh | 0.5816 |
+| 9 | giáo_viên | 0.5688 |
+| 10 | nam_sinh | 0.5621 |
+
+**Ví dụ: Top 10 từ gần nhất với "yêu"**
+
+| Rank | Từ | Similarity |
+|------|-----|------------|
+| 1 | không_yêu | 0.6064 |
+| 2 | được_yêu | 0.5941 |
+| 3 | yêu_tha_thiết | 0.5437 |
+| 4 | ghét | 0.5292 |
+| 5 | nồng_thắm | 0.5291 |
+| 6 | si_mê | 0.5269 |
+| 7 | say_đắm | 0.5070 |
+| 8 | hôn_nhau | 0.5035 |
+| 9 | mặn_nồng | 0.5017 |
+| 10 | đắm_đuối | 0.5007 |
+
+> **Nhận xét:** Từ "ghét" (trái nghĩa của "yêu") xuất hiện trong top 10, cho thấy Word2Vec không phân biệt synonym/antonym chỉ dựa vào similarity.
+
+### 4.3 Task 3: Synonym-Antonym Classification
+
+**Thống kê dữ liệu:**
+
+| Tập dữ liệu | Tổng | Synonyms | Antonyms |
+|-------------|------|----------|----------|
+| Training | 13,558 | 11,558 (85%) | 2,000 (15%) |
+| Test (ViCon-400) | 1,400 | 700 (50%) | 700 (50%) |
+| Training (sau OOV filtering) | 8,004 | - | - |
+| Test (sau OOV filtering) | 1,173 | - | - |
+
+**Kết quả Logistic Regression:**
+
+| Metric | Antonym | Synonym | Weighted Avg |
+|--------|---------|---------|--------------|
+| Precision | 0.9298 | 0.7127 | 0.8309 |
+| Recall | 0.6839 | 0.9382 | 0.7997 |
+| F1-Score | 0.7881 | 0.8100 | **0.7981** |
+| Support | 639 | 534 | 1,173 |
+
+**Kết quả MLP (2 hidden layers):**
+
+| Metric | Antonym | Synonym | Weighted Avg |
+|--------|---------|---------|--------------|
+| Precision | 0.9968 | 0.9744 | 0.9866 |
+| Recall | 0.9781 | 0.9963 | 0.9864 |
+| F1-Score | 0.9874 | 0.9852 | **0.9864** |
+| Support | 639 | 534 | 1,173 |
+
+---
+
+## 5. Phân tích và thảo luận
+
+### 5.1 So sánh các độ đo Similarity
+
+```
+Cosine Similarity  ████████████████████████  0.4468
+Dice Coefficient   ███████████████████████   0.4403
+Jaccard Coefficient████████████████████████  0.4343
+Dot Product        ████████████████████      0.3922
+Euclidean Distance ██████████████████       -0.3578 (nghịch đảo)
+```
+
+**Phân tích:**
+- Cosine similarity cho kết quả tốt nhất do không phụ thuộc vào độ lớn vector
+- Euclidean distance có tương quan âm (khoảng cách nhỏ = similarity cao)
+- Dice và Jaccard tương đương với Cosine (đều là chuẩn hóa của dot product)
+
+### 5.2 MLP vs Logistic Regression
+
+| Classifier | F1-Score | Ưu điểm | Nhược điểm |
+|------------|----------|---------|------------|
+| Logistic Regression | 0.7981 | Nhanh, interpretable | Linear decision boundary |
+| MLP | **0.9864** | Non-linear, cao hơn 23.5% | Cần nhiều dữ liệu, "black box" |
+
+**Lý do MLP vượt trội:**
+1. Có thể học **non-linear decision boundaries**
+2. Xử lý tốt **high-dimensional features** (601 dims)
+3. Nắm bắt được **complex interactions** giữa các features
+
+### 5.3 Vấn đề OOV (Out-of-Vocabulary)
+
+- 14% cặp từ trong ViSim-400 bị loại do OOV
+- 16% test samples bị loại trong Task 3
+- Ảnh hưởng đến độ tin cậy của evaluation
+
+### 5.4 Hạn chế của Word2Vec
+
+Từ "yêu" có "ghét" trong top 10 nearest neighbors cho thấy:
+- Word2Vec dựa trên **distributional hypothesis** (từ xuất hiện trong ngữ cảnh tương tự có nghĩa tương tự)
+- Synonyms và Antonyms thường xuất hiện trong **cùng ngữ cảnh**
+- Cần thêm **supervised learning** để phân biệt
+
+---
+
+## 6. Kết luận
+
+### 6.1 Tóm tắt kết quả
+
+| Task | Phương pháp | Kết quả chính |
+|------|-------------|---------------|
+| Word Similarity | Cosine Similarity | Pearson r = 0.4468 |
+| K-Nearest Words | Cosine-based KNN | Semantic neighbors hợp lý |
+| Syn/Ant Classification | MLP Classifier | F1 = 0.9864 |
+
+### 6.2 Bài học rút ra
+
+1. **Word embeddings** capture semantic similarity hiệu quả nhưng không phân biệt được synonym/antonym
+2. **Feature engineering** đóng vai trò quan trọng (combined features 601 dims)
+3. **Deep learning** (MLP) vượt trội so với linear models khi có đủ dữ liệu
+4. **OOV handling** là thách thức cần giải quyết trong thực tế
+
+### 6.3 Hướng phát triển
+
+- Sử dụng **contextual embeddings** (BERT, PhoBERT) để giảm OOV
+- Thử nghiệm với **attention mechanisms**
+- Áp dụng **data augmentation** để cân bằng training data
+
+---
+
+## Tham khảo
+
+1. Mikolov, T., et al. (2013). "Efficient Estimation of Word Representations in Vector Space"
+2. ViSim-400 & ViCon-400 Vietnamese Datasets
+3. Scikit-learn Documentation
+
+---
+
+*Báo cáo được hoàn thành vào tháng 2/2026*
